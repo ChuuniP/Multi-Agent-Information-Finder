@@ -6,7 +6,7 @@ load_dotenv()
 
 async def test():
     print("Testing SearchAgent...")
-    from agents.search_agent import SearchAgent
+    from src.agents.search_agent import SearchAgent
     search_agent = SearchAgent()
     
     start_time = time.time()
@@ -21,7 +21,7 @@ async def test():
 
     if results:
         print("\nTesting SummaryAgent...")
-        from agents.summary_agent import SummaryAgent
+        from src.agents.summary_agent import SummaryAgent
         summary_agent = SummaryAgent()
         
         start_time = time.time()
@@ -34,10 +34,10 @@ async def test():
             print(f"SummaryAgent failed: {e}")
             
     print("\nTesting WriterAgent...")
-    from agents.writer_agent import WriterAgent
+    from src.agents.writer_agent import WriterAgent
     writer_agent = WriterAgent()
     
-    from core.models import SourceSummary
+    from src.core.models import SourceSummary
     dummy_summary = SourceSummary(
         url="https://example.com",
         title="Example",

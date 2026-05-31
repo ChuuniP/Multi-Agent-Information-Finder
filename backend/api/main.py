@@ -1,8 +1,16 @@
 import os
+import sys
+from pathlib import Path
+
+# Ensure the project root is on sys.path when running the script directly.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api.routes import router
+from backend.api.routes import router
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -31,4 +39,4 @@ def read_root():
 if __name__ == "__main__":
     host = os.getenv("HOST", "127.0.0.1")
     port = int(os.getenv("PORT", "8000"))
-    uvicorn.run("api.main:app", host=host, port=port, reload=True)
+    uvicorn.run("backend.api.main:app", host=host, port=port, reload=True)

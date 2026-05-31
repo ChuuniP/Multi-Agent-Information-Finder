@@ -3,7 +3,7 @@ import re
 import httpx
 from typing import List, Optional
 from dotenv import load_dotenv
-from core.models import SearchResult
+from src.core.models import SearchResult
 
 load_dotenv()
 

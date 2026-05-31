@@ -1,6 +1,6 @@
 import asyncio
 import json
-from agents.query_refinement_agent import QueryRefinementAgent
+from src.agents.query_refinement_agent import QueryRefinementAgent
 
 async def test_query_refinement():
     """Test QueryRefinementAgent với các ví dụ"""

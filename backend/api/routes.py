@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query
-from core.models import ResearchReport, SearchQuery
-from core.orchestrator import ResearchOrchestrator
+from src.core.models import ResearchReport, SearchQuery
+from src.core.orchestrator import ResearchOrchestrator
 
 router = APIRouter()
 orchestrator = ResearchOrchestrator()

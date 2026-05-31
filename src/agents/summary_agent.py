@@ -3,7 +3,7 @@ import re
 import json
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import PromptTemplate
-from core.models import SearchResult, SourceSummary
+from src.core.models import SearchResult, SourceSummary
 from dotenv import load_dotenv
 
 load_dotenv()

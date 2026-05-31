@@ -1,44 +1,48 @@
-# Multi-Agent Research Assistant
+# Multi-Agent Information Finder
 
-Multi-Agent Research Assistant là một ứng dụng nghiên cứu tự động, kết hợp nhiều agent chuyên biệt để tìm kiếm, phân tích và tóm tắt nội dung web theo ngữ cảnh. Hệ thống được thiết kế để giúp người dùng thu thập nhanh thông tin từ nhiều nguồn, tự động loại bỏ nhiễu và tạo báo cáo ngắn gọn, tự nhiên.
+Multi-Agent Information Finder là một nền tảng nghiên cứu thông minh, sử dụng kiến trúc multi-agent để tìm kiếm, phân tích và tổng hợp thông tin chất lượng từ nhiều nguồn.
+
+## Tổng quan
+
+Dự án được thiết kế nhằm giúp người dùng:
+- Tìm kiếm nguồn thông tin phù hợp bằng cách tối ưu câu truy vấn.
+- Làm sạch và phân tích nội dung thô từ web.
+- Tóm tắt và đánh giá độ tin cậy từng nguồn.
+- Tổng hợp kết quả thành báo cáo tiếng Việt rõ ràng, dễ đọc.
 
 ## Điểm nổi bật
 
-- Multi-agent architecture: phân tách rõ ràng các agent chịu trách nhiệm tìm kiếm (`SearchAgent`), tóm tắt nguồn (`SummaryAgent`) và viết báo cáo tổng hợp (`WriterAgent`).
-- Clean input pipeline: xử lý và loại bỏ thẻ Markdown, ảnh Base64, link thô trước khi gửi nội dung đến LLM.
-- Factual-first summarization: đảm bảo không tự ý sửa tên nhân sự, giữ nguyên thông tin chính xác từ nguồn.
-- Natural Vietnamese output: output được điều chỉnh để đọc tự nhiên, ngắn gọn và dễ hiểu, không sao chép nguyên văn.
-- Frontend Streamlit nhẹ và backend FastAPI để triển khai nhanh, dễ mở rộng.
+- Kiến trúc agent rõ ràng: `QueryRefinementAgent`, `SearchAgent`, `SummaryAgent`, `WriterAgent`.
+- Backend FastAPI chuyên trách điều phối luồng nghiên cứu.
+- Frontend Streamlit thân thiện cho người dùng cuối.
+- Mô hình dữ liệu Pydantic để bảo đảm đầu vào/đầu ra nhất quán.
+- Thiết kế dễ mở rộng để thêm nguồn tìm kiếm, agent mới hoặc logic lọc nâng cao.
 
-## Kiến trúc dự án
+## Cấu trúc dự án
 
-- `app.py` – ứng dụng Streamlit để tương tác với người dùng và trình bày kết quả.
-- `api/main.py` – điểm vào backend FastAPI.
-- `api/routes.py` – định nghĩa endpoint API cho truy vấn nghiên cứu.
-- `agents/` – thư mục chứa các module agent chính:
-  - `search_agent.py` – tìm kiếm nội dung thô và làm sạch dữ liệu.
-  - `summary_agent.py` – tóm tắt nguồn, đánh giá độ phù hợp và độ tin cậy.
-  - `writer_agent.py` – tạo báo cáo tổng hợp cuối cùng.
-- `core/` – định nghĩa mô hình dữ liệu và điều phối luồng:
-  - `models.py` – định nghĩa các model Pydantic.
-  - `orchestrator.py` – điều phối gọi agent tuần tự và kết hợp kết quả.
-- `utils/` – hỗ trợ tiện ích như xuất PDF và prompt thông minh.
+- `backend/api/` – Backend FastAPI và API endpoint.
+  - `main.py` – Entrypoint cho server FastAPI.
+  - `routes.py` – Định nghĩa các endpoint nghiên cứu.
+- `frontend/` – Giao diện Streamlit.
+  - `app.py` – Ứng dụng frontend chính.
+- `src/` – Thư mục nguồn chính.
+  - `src/agents/` – Các agent xử lý tìm kiếm, tóm tắt, và viết báo cáo.
+  - `src/core/` – Mô hình dữ liệu và orchestrator điều phối workflow.
+  - `src/utils/` – Tiện ích chung, ví dụ xuất PDF hoặc xử lý prompt.
+- `tests/` – Tập hợp test mẫu và kịch bản kiểm tra cơ bản.
+- `docs/` – Tài liệu tham khảo và hướng dẫn phụ.
+- `archive/experimental/` – File thử nghiệm và prototype cũ.
 
-## Công nghệ sử dụng
+## Yêu cầu
 
-- Python 3.11
-- Streamlit
-- FastAPI
-- LangChain Google Gemini (thông qua `langchain_google_genai`)
-- `python-dotenv` để cấu hình môi trường
-- `httpx` cho gọi API không đồng bộ
-- `pydantic` để validate dữ liệu
+- Python 3.11 hoặc mới hơn
+- `pip` đã được cập nhật
 
 ## Cài đặt nhanh
 
-1. Mở terminal tại thư mục dự án:
+1. Mở terminal trong thư mục dự án:
    ```powershell
-   cd "e:\Antigravity\Multi-Agent Research Assistant"
+   cd "E:\Antigravity\Multi-Agent Information Finder"
    ```
 
 2. Tạo và kích hoạt môi trường ảo:
@@ -55,7 +59,7 @@ Multi-Agent Research Assistant là một ứng dụng nghiên cứu tự động
 
 ## Cấu hình môi trường
 
-Tạo file `.env` tại thư mục gốc nếu cần và thêm cấu hình cơ bản:
+Tạo file `.env` tại thư mục gốc với nội dung tương tự:
 
 ```env
 HOST=127.0.0.1
@@ -64,50 +68,57 @@ GEMINI_API_KEY=your_gemini_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
 
-> Lưu ý: nếu bạn không sử dụng Gemini hay Tavily, hãy cập nhật logic agent tương ứng hoặc thay bằng khoá API phù hợp.
+> Nếu bạn không sử dụng Gemini hoặc Tavily, hãy điều chỉnh logic agent hoặc thay API key phù hợp.
 
 ## Chạy dự án
 
 ### Backend
 
 ```powershell
-python api/main.py
+python -m backend.api.main
 ```
 
-Mặc định backend sẽ chạy tại:
+Hoặc dùng Uvicorn trực tiếp:
+
+```powershell
+uvicorn backend.api.main:app --reload
+```
+
+Sau đó truy cập:
 - `http://127.0.0.1:8000`
-- API endpoint: `http://127.0.0.1:8000/api/research`
-- Swagger UI: `http://127.0.0.1:8000/docs`
+- `http://127.0.0.1:8000/api/research`
+- `http://127.0.0.1:8000/docs`
 
 ### Frontend
 
 ```powershell
-streamlit run app.py
+streamlit run frontend/app.py
 ```
 
-Mở trình duyệt theo URL Streamlit cung cấp, ví dụ `http://localhost:8501`.
+Mở trình duyệt theo URL Streamlit cung cấp, thường là `http://localhost:8501`.
 
-## Luồng hoạt động
+## Kiểm thử
 
-1. Người dùng nhập chủ đề nghiên cứu trên giao diện Streamlit.
-2. `SearchAgent` tìm kiếm dữ liệu thô từ API tìm kiếm và làm sạch nhiễu.
-3. `SummaryAgent` đánh giá phù hợp với chủ đề, tóm tắt nội dung và gán điểm độ tin cậy.
-4. `WriterAgent` tổng hợp các bản tóm tắt đã lọc thành một báo cáo ngắn gọn, tự nhiên.
-5. Kết quả được trả về và hiển thị trên giao diện.
+Chạy các script test cơ bản bằng cách:
 
-## Lưu ý vận hành
+```powershell
+python tests/test_agents.py
+python tests/test_query_refinement.py
+```
 
-- Đảm bảo các biến `GEMINI_API_KEY` và `TAVILY_API_KEY` được cấu hình đúng.
-- Nếu chạy backend trên cổng khác, cập nhật cổng trong Streamlit hoặc `.env` phù hợp.
-- Kiểm tra lại phần `agents/summary_agent.py` nếu bạn muốn điều chỉnh quy tắc tóm tắt và độ dài output.
+## Ghi chú
+
+- `docs/QUERY_REFINEMENT_GUIDE.md` chứa hướng dẫn tinh chỉnh truy vấn.
+- `archive/experimental/` lưu các prototype và thử nghiệm không còn dùng trực tiếp.
+- Nếu muốn đổi cơ chế tìm kiếm hoặc LLM, hãy chỉnh sửa `src/agents/*.py`.
 
 ## Mở rộng
 
-Dự án có thể mở rộng dễ dàng bằng cách:
-- thêm agent mới cho phân loại chủ đề, phân tích cảm xúc, hoặc trích xuất bảng biểu;
-- thay thế hoặc bổ sung nguồn tìm kiếm khác;
-- mở rộng frontend bằng chức năng lọc kết quả theo độ tin cậy.
+Bạn có thể mở rộng dự án bằng cách:
+- Thêm agent mới cho phân loại chủ đề hoặc phân tích cảm xúc.
+- Bổ sung nguồn tìm kiếm khác hoặc thay đổi API tìm kiếm.
+- Tạo giao diện frontend nâng cao với bộ lọc kết quả và báo cáo xuất file.
 
-## Tác giả
+## Liên hệ
 
-Dự án được xây dựng như một đồ án nghiên cứu về hệ thống multi-agent trong xử lý ngôn ngữ tự nhiên và tự động hoá tổng hợp thông tin. Nếu bạn cần hỗ trợ hoặc mở rộng tính năng, vui lòng tham khảo mã nguồn trong thư mục `agents/` và `core/`.
+Dự án là một nền tảng nghiên cứu tự động, phù hợp cho nghiên cứu nội dung, tổng hợp tin tức và tạo báo cáo nhanh. Nếu cần hỗ trợ, xem kỹ code tại `src/` và `backend/api/`.

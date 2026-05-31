@@ -1,9 +1,17 @@
 import streamlit as st
 import httpx
 import os
+import sys
 import asyncio
+from pathlib import Path
 from dotenv import load_dotenv
-from utils.pdf_export import markdown_to_pdf
+
+# Ensure the project root is on sys.path when running the frontend directly.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.utils.pdf_export import markdown_to_pdf
 
 load_dotenv()
 
