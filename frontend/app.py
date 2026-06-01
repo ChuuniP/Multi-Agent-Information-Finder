@@ -108,6 +108,7 @@ st.markdown("""
 
 # Define backend parameters (sidebar is hidden)
 api_port = int(os.getenv("PORT", "8000"))
+backend_url = os.getenv("BACKEND_URL", "https://multi-agent-information-finder.onrender.com")
 max_sources = 5
 
 # Main header UI
@@ -135,7 +136,7 @@ if search_button and topic_input.strip():
             }
             
             # API endpoint
-            api_url = f"http://127.0.0.1:{api_port}/api/research"
+            api_url = f"{backend_url}/api/research"
             
             # Call FastAPI endpoint with an increased timeout (180s) to allow multi-agent flow to complete
             with httpx.Client(timeout=180.0) as client:
